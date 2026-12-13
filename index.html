@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#02030a">
+<meta name="description" content="HORIZON is a technology community connecting curious minds, builders, mentors and industry leaders.">
+<meta property="og:title" content="HORIZON — Beyond Boundaries. Towards Possibilities.">
+<meta property="og:description" content="A technology community bringing curious minds, ambitious builders and experienced guides together to learn, create and move ideas forward.">
+<title>HORIZON — Beyond Boundaries. Towards Possibilities.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<noscript><style>
+.reveal{opacity:1!important;transform:none!important;filter:none!important}
+[data-split] .w>span{transform:none!important}
+.rise,.wordmark span{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+.preloader{display:none!important}body.loading{overflow:auto}
+</style></noscript>
+<style>
+/* =====================================================================
+   HORIZON — design tokens
+   Brand: deep-space black, white wide-tracked wordmark, violet accent,
+   sunrise orange. Change colours here and everything follows.
+   ===================================================================== */
+:root{
+  --bg:#02030a; --ink:#f4f6ff; --muted:#a2acc6; --dim:#6f7a96;
+  --line:rgba(196,208,255,.13); --line2:rgba(196,208,255,.26);
+  --violet:#9b6bff; --violet-l:#c3a8ff; --violet-d:#6d3ff0;
+  --orange:#ffa23a; --gold:#ffd9a0; --blue:#6aa7ff;
+  --max:1180px; --ease:cubic-bezier(.2,.8,.1,1);
+  --display:'Outfit','Inter',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.loading{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--violet-l);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:#fff;color:#000;padding:10px 16px;border-radius:8px;transition:top .2s}
+.skip:focus{top:16px}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- fixed layers ---------- */
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.fallback{position:fixed;inset:0;z-index:0;display:none;
+  background:radial-gradient(ellipse 34% 9% at 50% 30%,rgba(255,190,100,.75),rgba(255,140,50,.25) 55%,transparent 75%),
+             radial-gradient(ellipse 150% 110% at 50% 158%,#070b1c 0 57.5%,#5b8cff 58.2%,rgba(106,167,255,.25) 59.4%,transparent 62%),var(--bg)}
+body.no-webgl .fallback{display:block}
+body.no-webgl #bg{display:none}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,transparent 42%,rgba(2,3,10,.6) 100%)}
+.grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.cursor-glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(155,107,255,.11),transparent 65%);will-change:transform}
+@media (hover:none){.cursor-glow{display:none}}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--violet),var(--blue) 50%,var(--orange));box-shadow:0 0 14px rgba(155,107,255,.7)}
+main,footer{position:relative;z-index:2}
+
+/* ---------- preloader ---------- */
+.preloader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;
+  transition:opacity .9s var(--ease) .1s,visibility 0s linear 1s}
+body.ready .preloader{opacity:0;visibility:hidden;pointer-events:none}
+.pre-inner{text-align:center}
+.pre-word{font:200 clamp(1.8rem,6vw,3.2rem) var(--display);letter-spacing:.9em;padding-left:.9em;color:#fff;animation:preTrack 1.6s var(--ease) forwards}
+@keyframes preTrack{to{letter-spacing:.38em;padding-left:.38em}}
+.pre-bar{width:min(240px,60vw);height:1px;margin:26px auto 14px;background:rgba(255,255,255,.14);overflow:hidden}
+.pre-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--orange));transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px var(--orange)}
+.pre-note{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+
+/* ---------- layout helpers ---------- */
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.section{position:relative;padding:clamp(84px,12vw,150px) 0}
+.section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(2,3,10,.4) 25%,rgba(2,3,10,.4) 75%,transparent)}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font:600 .7rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--violet-l)}
+.eyebrow::before{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--violet-l))}
+.h2{font:300 clamp(2.1rem,4.7vw,3.9rem)/1.08 var(--display);letter-spacing:-.02em;margin:18px 0 0}
+.hl{background:linear-gradient(100deg,#d8c7ff,var(--violet) 55%,#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl .w>span{background:linear-gradient(100deg,#d8c7ff,var(--violet) 60%,#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:600px;color:var(--muted);margin-top:18px;font-size:1.02rem}
+.head{max-width:760px;margin-bottom:56px}
+
+/* split-word reveal for headings */
+[data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin:0 -.04em -.14em}
+[data-split] .w>span{display:inline-block;transform:translateY(112%);transition:transform 1s var(--ease) calc(var(--i)*.05s)}
+[data-split].in .w>span{transform:none}
+
+/* generic reveal */
+.reveal{opacity:0;transform:translateY(42px);filter:blur(8px);
+  transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s),filter 1s var(--ease) var(--d,0s)}
+.reveal.in{opacity:1;filter:none;transform:translateY(0) perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.reveal.in.done{transition:transform .25s ease-out,border-color .4s,opacity .3s}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;
+  font:500 .9rem var(--body);border:1px solid var(--line2);cursor:pointer;transform:translate(var(--tx,0),var(--ty,0));
+  transition:transform .3s var(--ease),box-shadow .35s,background .35s,border-color .35s}
+.btn .ic{width:16px;height:16px;transition:transform .35s var(--ease)}
+.btn:hover .ic{transform:translate(3px,-3px)}
+.btn.primary{background:linear-gradient(120deg,#fff,#e6dcff);color:#0b0820;border-color:transparent;box-shadow:0 14px 40px -14px rgba(155,107,255,.65)}
+.btn.primary:hover{box-shadow:0 0 0 6px rgba(155,107,255,.18),0 20px 54px -12px rgba(155,107,255,.8)}
+.btn.ghost{background:rgba(255,255,255,.04);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn.ghost:hover{border-color:var(--violet-l);background:rgba(155,107,255,.14)}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;border-bottom:1px solid transparent;
+  transition:transform .55s var(--ease),background .4s,border-color .4s}
+header.scrolled{background:rgba(2,3,10,.66);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-color:var(--line)}
+header.hide{transform:translateY(-100%)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:13px;font:400 1.02rem var(--display);letter-spacing:.34em}
+.brand svg{width:30px;height:30px}
+.links{display:flex;align-items:center;gap:32px;font-size:.82rem;color:#c5cde4}
+.links a:not(.nav-cta){position:relative;padding:6px 0;transition:color .3s}
+.links a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;transform:scaleX(0);transform-origin:left;
+  background:linear-gradient(90deg,var(--violet),var(--orange));transition:transform .45s var(--ease)}
+.links a:not(.nav-cta):hover,.links a.active{color:#fff}
+.links a:not(.nav-cta):hover::after,.links a.active::after{transform:scaleX(1)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;background:#fff;color:#0b0820;font-weight:600;transition:box-shadow .3s,transform .3s}
+.nav-cta .ic{width:14px;height:14px}
+.nav-cta:hover{box-shadow:0 0 0 5px rgba(155,107,255,.25);transform:translateY(-1px)}
+.menu{display:none}
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:6px}
+.dots a{position:relative;display:block;width:22px;height:22px}
+.dots a::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.28);transition:.4s var(--ease)}
+.dots a.active::before{background:var(--violet-l);box-shadow:0 0 12px var(--violet);transform:scale(1.7)}
+.dots a::after{content:attr(data-label);position:absolute;right:30px;top:50%;transform:translate(8px,-50%);opacity:0;white-space:nowrap;
+  font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;pointer-events:none;transition:.35s var(--ease)}
+.dots a:hover::after{opacity:1;transform:translate(0,-50%)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:120px 24px 12vh}
+.hero-content{text-align:center;width:100%;max-width:1100px;transform:translate3d(0,calc(var(--hp,0)*70px),0);opacity:calc(1 - var(--hp,0)*1.25);will-change:transform,opacity}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--line2);border-radius:99px;background:rgba(255,255,255,.04);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 .66rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:#d6dcf0}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(255,162,58,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,162,58,0)}100%{box-shadow:0 0 0 0 rgba(255,162,58,0)}}
+.wordmark{display:flex;justify-content:center;margin:0;font:300 clamp(2.5rem,10.6vw,9.6rem)/1 var(--display);letter-spacing:.32em;padding-left:.32em;color:#fff;
+  text-shadow:0 0 60px rgba(155,107,255,.28)}
+.wordmark span{display:inline-block;animation:letterIn 1.5s var(--ease) both;animation-delay:calc(var(--i)*.1s + .2s);animation-play-state:paused}
+@keyframes letterIn{from{opacity:0;transform:translateY(54px) scale(.9);filter:blur(18px)}to{opacity:1;transform:none;filter:blur(0)}}
+.tagline{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:30px;font:400 clamp(.98rem,1.9vw,1.55rem) var(--display);letter-spacing:.05em;color:#e8ecf9}
+.tagline i{flex:0 1 200px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8))}
+.tagline i:last-child{transform:scaleX(-1)}
+.tagline b{font-weight:400;color:var(--violet);text-shadow:0 0 26px rgba(155,107,255,.6)}
+.hero-copy{max-width:600px;margin:26px auto 0;color:#aeb8d0;font-size:1.02rem}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.rise{animation:rise 1.2s var(--ease) both;animation-delay:calc(var(--r,0)*.15s + 1.05s);animation-play-state:paused}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+body.ready .wordmark span,body.ready .rise{animation-play-state:running}
+.scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);opacity:calc(1 - var(--hp,0)*4)}
+.scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--violet-l),transparent);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (max-height:830px){.hero-copy{display:none}}
+@media (max-height:860px){.scroll-cue{display:none}}
+@media (max-width:640px){.tagline i{display:none}.wordmark{letter-spacing:.2em;padding-left:.2em}.hero{padding-bottom:15vh}}
+
+/* ---------- marquee ---------- */
+.marquee{position:relative;z-index:2;border-block:1px solid var(--line);background:rgba(2,3,10,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq-track{display:flex;width:max-content;animation:marq 48s linear infinite}
+.marquee:hover .marq-track{animation-play-state:paused}
+.marq-track span{display:inline-flex;align-items:center;gap:38px;padding:22px 19px;font:300 clamp(1.05rem,2.1vw,1.6rem) var(--display);letter-spacing:.26em;text-transform:uppercase;color:#cfd6ee;white-space:nowrap}
+.marq-track span::after{content:"";width:9px;height:9px;background:var(--orange);transform:rotate(45deg);box-shadow:0 0 14px var(--orange)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- glass cards ---------- */
+.glass{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(150deg,rgba(20,24,48,.6),rgba(6,8,20,.5));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.glass::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(155,107,255,.2),transparent 60%)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .45s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(200,175,255,.75),transparent 60%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass:hover::before,.glass:hover::after{opacity:1}
+.icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--violet-l);border:1px solid var(--line2);background:rgba(155,107,255,.08);margin-bottom:22px;transition:.4s var(--ease)}
+.glass:hover .icon{color:#fff;background:linear-gradient(135deg,var(--violet-d),var(--violet));border-color:transparent;box-shadow:0 10px 30px -8px rgba(155,107,255,.8)}
+
+/* ---------- about ---------- */
+.manifesto{font:300 clamp(1.7rem,3.9vw,3.2rem)/1.22 var(--display);letter-spacing:-.015em;max-width:1000px;margin:26px 0 70px}
+.manifesto .lw{opacity:.16;transition:opacity .5s,color .5s}
+.manifesto .lw.lit{opacity:1}
+.manifesto em{font-style:normal}
+.manifesto em .lw.lit{color:var(--violet-l)}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.purpose{padding:40px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between}
+.purpose h3{font:300 clamp(1.7rem,3vw,2.5rem)/1.15 var(--display);letter-spacing:-.015em;margin:16px 0 14px}
+.purpose p,.mini p{color:var(--muted)}
+.purpose .keys{font-size:.7rem;letter-spacing:.24em;color:var(--dim);margin-top:30px}
+.side{display:grid;gap:22px}
+.mini{padding:30px}
+.mini h3{font:400 1.3rem var(--display);margin:12px 0 8px}
+.mini p{font-size:.92rem}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:70px;border-top:1px solid var(--line)}
+.fact{padding:34px 8px 0 0}
+.fact+.fact{padding-left:34px;border-left:1px solid var(--line)}
+.fact .n{font:200 clamp(4rem,9vw,7.5rem)/1 var(--display);letter-spacing:-.04em;background:linear-gradient(180deg,#fff,rgba(255,255,255,.2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fact b{display:block;font:500 1rem var(--display);letter-spacing:.02em;margin-top:6px}
+.fact small{color:var(--dim);font-size:.82rem}
+
+/* ---------- what we do ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{padding:32px;min-height:250px;display:flex;flex-direction:column}
+.feature .no{position:absolute;right:26px;top:24px;font:200 1.1rem var(--display);color:var(--dim);letter-spacing:.1em}
+.feature h3{font:400 1.25rem/1.25 var(--display);margin-bottom:10px}
+.feature p{font-size:.9rem;color:var(--muted)}
+.feature.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:34px;min-height:0}
+.feature.wide .icon{margin:0}
+.feature.wide>div:last-child{flex:1}
+
+/* ---------- community ---------- */
+.people{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.person{flex:0 1 calc(25% - 12px);min-width:230px;padding:30px 22px;text-align:center}
+.person .icon{margin:0 auto 18px}
+.person strong{display:block;font:400 1.08rem var(--display)}
+.person span{font-size:.8rem;color:var(--muted)}
+.mentors{margin-top:22px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.mentors h3{font:300 clamp(1.6rem,3vw,2.4rem)/1.15 var(--display);letter-spacing:-.01em;margin:14px 0 14px}
+.mentors p{color:var(--muted)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.roles span{display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 10px;border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.03);font:400 .95rem var(--display);letter-spacing:.04em;transition:.35s var(--ease)}
+.roles span:hover{border-color:var(--violet-l);background:rgba(155,107,255,.14);transform:translateY(-3px)}
+
+/* ---------- events ---------- */
+.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.event{padding:30px;display:flex;flex-direction:column;min-height:330px}
+.ev-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto;padding-bottom:46px}
+.tag{display:inline-flex;align-items:center;gap:9px;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--violet-l);border:1px solid var(--line2);padding:7px 12px;border-radius:99px}
+.ev-top .num{font:200 3.4rem/1 var(--display);color:rgba(255,255,255,.14);letter-spacing:-.04em}
+.event h3{font:400 1.45rem/1.2 var(--display);margin-bottom:10px}
+.event p{font-size:.9rem;color:var(--muted)}
+.ev-foot{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:.8rem;color:#b8c3dc}
+.ev-foot a{display:inline-flex;gap:6px;align-items:center;color:#e3ebff}
+.ev-foot a .ic{width:14px;height:14px}
+.note{font-size:.74rem;color:var(--dim);margin-top:18px}
+
+/* ---------- values ---------- */
+.values{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.value{flex:0 1 calc(25% - 12px);min-width:230px;padding:30px 24px}
+.value .vn{font:200 .85rem var(--display);letter-spacing:.2em;color:var(--orange)}
+.value b{display:block;font:400 1.4rem var(--display);margin:16px 0 6px}
+.value small{color:var(--muted);font-size:.86rem}
+
+/* ---------- join ---------- */
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.panel{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(40px,7vw,88px) clamp(22px,5vw,64px);border-radius:32px;
+  background:linear-gradient(160deg,rgba(14,16,40,.5),rgba(5,6,18,.55));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.panel::before{content:"";position:absolute;z-index:-1;width:640px;height:380px;left:50%;top:-250px;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(155,107,255,.45),rgba(255,162,58,.15) 55%,transparent 70%);filter:blur(30px)}
+.panel::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;animation:spin 7s linear infinite;
+  background:conic-gradient(from var(--a),transparent 0deg,rgba(155,107,255,.95) 70deg,rgba(255,162,58,.95) 130deg,transparent 200deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@keyframes spin{to{--a:360deg}}
+.panel h2{font:300 clamp(2.2rem,5.4vw,4.2rem)/1.08 var(--display);letter-spacing:-.025em;margin:18px 0 14px}
+.panel p.sub{color:var(--muted);max-width:560px;margin:0 auto 28px}
+.types{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.types span{font-size:.78rem;color:#cdd7ee;border:1px solid var(--line2);border-radius:99px;padding:9px 16px;background:rgba(255,255,255,.03)}
+
+/* ---------- contact + footer ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.contact-card{padding:36px}
+.contact-card h3{font:300 1.7rem/1.2 var(--display);margin:14px 0 8px}
+.contact-card p{color:var(--muted);font-size:.9rem}
+.links2{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.links2 a{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;border:1px solid var(--line2);padding:10px 16px;border-radius:99px;color:#d2dbf0;transition:.3s var(--ease)}
+.links2 a .ic{width:14px;height:14px}
+.links2 a:hover{border-color:var(--violet-l);color:#fff;background:rgba(155,107,255,.14);transform:translateY(-2px)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:#7f8da8;font-size:.78rem;background:rgba(2,3,10,.6)}
+.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.foot nav a{margin-left:20px;transition:color .3s}.foot nav a:hover{color:#fff}
+.foot .brand{font-size:.85rem}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .grid3,.event-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.mentors,.contact-grid{grid-template-columns:1fr}
+  .person,.value{flex-basis:calc(33.3% - 12px)}
+  .dots{display:none}
+}
+@media (max-width:860px){
+  .menu{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;background:rgba(255,255,255,.04)}
+  .links{position:fixed;inset:76px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 28px;background:rgba(2,3,10,.96);border-bottom:1px solid var(--line);
+    transform:translateY(-12px);opacity:0;visibility:hidden;transition:.35s var(--ease)}
+  .links.open{transform:none;opacity:1;visibility:visible}
+  .links a:not(.nav-cta){padding:15px 0;border-bottom:1px solid var(--line)}
+  .links a:not(.nav-cta)::after{display:none}
+  .links .nav-cta{margin-top:18px;justify-content:center}
+}
+@media (max-width:650px){
+  .wrap{width:min(100% - 36px,var(--max))}
+  .grid3,.event-grid{grid-template-columns:1fr}
+  .person,.value{flex-basis:calc(50% - 8px);min-width:0;padding:24px 14px}
+  .feature.wide{flex-direction:column;align-items:flex-start;gap:18px}
+  .facts{grid-template-columns:1fr}
+  .fact+.fact{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:28px}
+  .purpose,.mini{padding:26px}
+  .roles{grid-template-columns:1fr 1fr}
+  .foot{flex-direction:column;align-items:flex-start}.foot nav a{margin:0 18px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none;filter:none}
+  [data-split] .w>span{transform:none}
+  .marq-track{animation:none}
+}
+</style>
+</head>
+<body class="loading">
+<a class="skip" href="#about">Skip to content</a>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="m11 7-5 9M13 7l5 9M7.3 18h9.4"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+  <symbol id="i-present" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8m-4-5v5M8 12l3-3 2 2 3-3.5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3.5 3.5 0 0 0 6 0L7 7ZM17 7l-3 7a3.5 3.5 0 0 0 6 0l-3-7Z"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15c-2-2-3-4-3-7a8 8 0 0 1 3-5 8 8 0 0 1 3 5c0 3-1 5-3 7Z"/><circle cx="12" cy="9" r="1.4"/><path d="m9 15-3 2 1-4M15 15l3 2-1-4M12 18v3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+</svg>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <div class="pre-word">HORIZON</div>
+    <div class="pre-bar"><i id="preBar"></i></div>
+    <div class="pre-note">Preparing your view</div>
+  </div>
+</div>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="fallback" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" id="glow" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="HORIZON home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="rgba(196,208,255,.5)"/><path d="M7 19a9 9 0 0 1 18 0" fill="none" stroke="#9b6bff" stroke-width="1.6" stroke-linecap="round"/><path d="M12 19a4 4 0 0 1 8 0Z" fill="#ffa23a"/><path d="M5 19h22" stroke="#ffd9a0" stroke-width="1.4" stroke-linecap="round"/></svg>
+      HORIZON
+    </a>
+    <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="links">
+      <svg class="ic" viewBox="0 0 24 24"><path id="menuPath" d="M4 8h16M4 16h16"/></svg>
+    </button>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="#about">About</a><a href="#what-we-do">What We Do</a><a href="#community">Community</a><a href="#events">Events</a><a href="#values">Values</a>
+      <a class="nav-cta" href="#join">Join HORIZON <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<nav class="dots" id="dots" aria-label="Page sections">
+  <a href="#home" data-label="Home" aria-label="Home"></a>
+  <a href="#about" data-label="About" aria-label="About"></a>
+  <a href="#what-we-do" data-label="What we do" aria-label="What we do"></a>
+  <a href="#community" data-label="Community" aria-label="Community"></a>
+  <a href="#events" data-label="Events" aria-label="Events"></a>
+  <a href="#values" data-label="Values" aria-label="Values"></a>
+  <a href="#join" data-label="Join" aria-label="Join"></a>
+  <a href="#contact" data-label="Contact" aria-label="Contact"></a>
+</nav>
+
+<main>
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="home">
+  <div class="hero-content" id="heroContent">
+    <h1 class="wordmark" aria-label="HORIZON">
+      <span style="--i:0" aria-hidden="true">H</span><span style="--i:1" aria-hidden="true">O</span><span style="--i:2" aria-hidden="true">R</span><span style="--i:3" aria-hidden="true">I</span><span style="--i:4" aria-hidden="true">Z</span><span style="--i:5" aria-hidden="true">O</span><span style="--i:6" aria-hidden="true">N</span>
+    </h1>
+    <p class="tagline rise" style="--r:5"><i></i><span>Beyond <b>Boundaries</b>. Towards <b>Possibilities</b>.</span><i></i></p>
+    <p class="hero-copy rise" style="--r:6">A technology community bringing curious minds, ambitious builders and experienced guides together to learn, create and move ideas forward.</p>
+    <div class="actions rise" style="--r:7">
+      <a class="btn primary magnetic" href="#join">Join the Community <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost magnetic" href="#events">Explore Events</a>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span>Scroll</span><i></i></a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marq-track" id="marq">
+  <span>Hackathons</span><span>Workshops</span><span>Expert Talks</span><span>Mentorship</span><span>Networking</span><span>Project Showcases</span><span>Innovation Challenges</span>
+</div></div>
+
+<!-- ============================ ABOUT ============================ -->
+<section class="section" id="about"><div class="wrap">
+  <div class="eyebrow reveal">01 / Who we are</div>
+  <p class="manifesto" id="manifesto">HORIZON is a technology community that brings students, developers, tech enthusiasts, mentors and industry professionals together to <em>connect, learn, collaborate, innovate and grow.</em></p>
+
+  <div class="about-grid">
+    <article class="glass purpose tilt reveal">
+      <div>
+        <div class="eyebrow">Our purpose</div>
+        <h3>A platform to discover your potential and turn ideas into reality.</h3>
+        <p>We create spaces where people can explore their interests, develop skills, share knowledge and turn curiosity into progress.</p>
+      </div>
+      <div class="keys">DISCOVER · LEARN · BUILD · CONNECT · GROW</div>
+    </article>
+    <div class="side">
+      <article class="glass mini tilt reveal" style="--d:.1s"><div class="eyebrow">Our vision</div><h3>A connected technology ecosystem.</h3><p>To build HORIZON into a recognized and impactful ecosystem that connects talent, knowledge, innovation and opportunities.</p></article>
+      <article class="glass mini tilt reveal" style="--d:.2s"><div class="eyebrow">Our mission</div><h3>Make learning practical.</h3><p>Promote practical learning, encourage innovation, connect people with industry professionals, provide mentorship and create opportunities to build real-world solutions.</p></article>
+    </div>
+  </div>
+
+  <div class="facts" id="facts">
+    <div class="fact reveal"><div class="n" data-count="7">00</div><b>Ways we bring people together</b><small>From hackathons to project showcases</small></div>
+    <div class="fact reveal" style="--d:.12s"><div class="n" data-count="7">00</div><b>Kinds of members</b><small>Students to startup founders</small></div>
+    <div class="fact reveal" style="--d:.24s"><div class="n" data-count="7">00</div><b>Core values</b><small>Innovation to leadership</small></div>
+  </div>
+</div></section>
+
+<!-- ============================ WHAT WE DO ============================ -->
+<section class="section" id="what-we-do"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow reveal">02 / What we do</div>
+    <h2 class="h2" data-split>Ideas become momentum <span class="hl">when we build together.</span></h2>
+    <p class="lead reveal">Experiences designed to help members learn by doing, share what they know and meet people who move them forward.</p>
+  </div>
+  <div class="grid3 stagger">
+    <article class="glass feature tilt reveal"><span class="no">01</span><div class="icon"><svg class="ic"><use href="#i-code"/></svg></div><h3>Hackathons &amp; Innovation Challenges</h3><p>Turn bold ideas into working solutions through focused, high-energy team challenges.</p></article>
+    <article class="glass feature tilt reveal"><span class="no">02</span><div class="icon"><svg class="ic"><use href="#i-laptop"/></svg></div><h3>Technical Workshops</h3><p>Build practical skills with guided, hands-on sessions led by people who do the work.</p></article>
+    <article class="glass feature tilt reveal"><span class="no">03</span><div class="icon"><svg class="ic"><use href="#i-trophy"/></svg></div><h3>Events &amp; Competitions</h3><p>Test your skills, push your limits and compete with the community's sharpest minds.</p></article>
+    <article class="glass feature tilt reveal"><span class="no">04</span><div class="icon"><svg class="ic"><use href="#i-mic"/></svg></div><h3>Expert Talks &amp; Guest Sessions</h3><p>Hear perspectives, lessons and ideas straight from people working in the field.</p></article>
+    <article class="glass feature tilt reveal"><span class="no">05</span><div class="icon"><svg class="ic"><use href="#i-net"/></svg></div><h3>Networking Meetups</h3><p>Meet peers, collaborators, mentors and the future teammates you haven't met yet.</p></article>
+    <article class="glass feature tilt reveal"><span class="no">06</span><div class="icon"><svg class="ic"><use href="#i-compass"/></svg></div><h3>Mentorship Programs</h3><p>Learn from experienced guides and get thoughtful direction on your next step.</p></article>
+    <article class="glass feature wide tilt reveal"><span class="no">07</span><div class="icon"><svg class="ic"><use href="#i-present"/></svg></div><div><h3>Project Showcases &amp; Idea Pitching</h3><p>Share what you create, pitch your ideas, get honest feedback and inspire what comes next.</p></div></article>
+  </div>
+</div></section>
+
+<!-- ============================ COMMUNITY ============================ -->
+<section class="section" id="community"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow reveal">03 / Our community</div>
+    <h2 class="h2" data-split>Different journeys. <span class="hl">One shared horizon.</span></h2>
+    <p class="lead reveal">HORIZON brings together people at every stage of their technology journey.</p>
+  </div>
+  <div class="people stagger">
+    <div class="glass person tilt reveal"><div class="icon"><svg class="ic"><use href="#i-cap"/></svg></div><strong>Students</strong><span>Curious minds</span></div>
+    <div class="glass person tilt reveal"><div class="icon"><svg class="ic"><use href="#i-code"/></svg></div><strong>Aspiring Developers</strong><span>Learning to build</span></div>
+    <div class="glass person tilt reveal"><div class="icon"><svg class="ic"><use href="#i-spark"/></svg></div><strong>Tech Enthusiasts</strong><span>Driven by what's next</span></div>
+    <div class="glass person tilt reveal"><div class="icon"><svg class="ic"><use href="#i-brief"/></svg></div><strong>Working Professionals</strong><span>Industry perspective</span></div>
+    <div class="glass person tilt reveal"><div class="icon"><svg class="ic"><use href="#i-user"/></svg></div><strong>Mentors &amp; Speakers</strong><span>Experience to share</span></div>
+    <div class="glass person tilt reveal"><div class="icon"><svg class="ic"><use href="#i-scale"/></svg></div><strong>Judges &amp; Advisors</strong><span>Guidance that raises the bar</span></div>
+    <div class="glass person tilt reveal"><div class="icon"><svg class="ic"><use href="#i-rocket"/></svg></div><strong>Startup Founders</strong><span>Ideas in motion</span></div>
+  </div>
+
+  <article class="glass mentors reveal">
+    <div>
+      <div class="eyebrow">Mentors &amp; industry support</div>
+      <h3>Guide the next generation of builders.</h3>
+      <p>HORIZON welcomes experienced professionals, educators and industry experts to become mentors, judges, speakers or advisors. Their guidance gives members knowledge, industry exposure and real opportunities while building a strong foundation for the community.</p>
+    </div>
+    <div class="roles"><span>Mentor</span><span>Judge</span><span>Speaker</span><span>Advisor</span></div>
+  </article>
+</div></section>
+
+<!-- ============================ EVENTS ============================ -->
+<section class="section" id="events"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow reveal">04 / Gather, learn, build</div>
+    <h2 class="h2" data-split>What's on the <span class="hl">horizon?</span></h2>
+    <p class="lead reveal">Our upcoming events will bring the community together around ideas worth exploring.</p>
+  </div>
+  <div class="event-grid stagger">
+    <article class="glass event tilt reveal"><div class="ev-top"><span class="tag"><i class="pulse"></i>Coming soon</span><span class="num">01</span></div><h3>HORIZON Community Launch</h3><p>Meet the people, purpose and possibilities behind the community.</p><div class="ev-foot"><span>Announcement soon</span><a href="#join">Stay connected <svg class="ic"><use href="#i-arrow"/></svg></a></div></article>
+    <article class="glass event tilt reveal"><div class="ev-top"><span class="tag"><i class="pulse"></i>Coming soon</span><span class="num">02</span></div><h3>Build &amp; Learn Sessions</h3><p>Collaborative sessions focused on practical skills and shared learning.</p><div class="ev-foot"><span>Details soon</span><a href="#join">Get updates <svg class="ic"><use href="#i-arrow"/></svg></a></div></article>
+    <article class="glass event tilt reveal"><div class="ev-top"><span class="tag"><i class="pulse"></i>Coming soon</span><span class="num">03</span></div><h3>Ideas to Impact</h3><p>A space to showcase projects, exchange feedback and find collaborators.</p><div class="ev-foot"><span>Details soon</span><a href="#join">Get updates <svg class="ic"><use href="#i-arrow"/></svg></a></div></article>
+  </div>
+  <p class="note reveal">Event titles are launch placeholders. Replace them with confirmed event details before publishing.</p>
+</div></section>
+
+<!-- ============================ VALUES ============================ -->
+<section class="section" id="values"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow reveal">05 / What guides us</div>
+    <h2 class="h2" data-split>Our values shape <span class="hl">every step.</span></h2>
+  </div>
+  <div class="values stagger">
+    <div class="glass value tilt reveal"><span class="vn">01</span><b>Innovation</b><small>Stay curious. Explore.</small></div>
+    <div class="glass value tilt reveal"><span class="vn">02</span><b>Collaboration</b><small>Move forward together.</small></div>
+    <div class="glass value tilt reveal"><span class="vn">03</span><b>Learning</b><small>Keep growing.</small></div>
+    <div class="glass value tilt reveal"><span class="vn">04</span><b>Integrity</b><small>Build trust through action.</small></div>
+    <div class="glass value tilt reveal"><span class="vn">05</span><b>Inclusivity</b><small>Room for every voice.</small></div>
+    <div class="glass value tilt reveal"><span class="vn">06</span><b>Impact</b><small>Make it matter.</small></div>
+    <div class="glass value tilt reveal"><span class="vn">07</span><b>Leadership</b><small>Help others rise.</small></div>
+  </div>
+</div></section>
+
+<!-- ============================ JOIN ============================ -->
+<section class="section" id="join"><div class="wrap">
+  <div class="panel reveal">
+    <div class="eyebrow">Your next chapter starts here</div>
+    <h2>Find your place at<br><span class="hl">the horizon.</span></h2>
+    <p class="sub">Whether you're learning, building, guiding or looking to collaborate, there's room to move forward together.</p>
+    <div class="types"><span>Student</span><span>Developer</span><span>Mentor</span><span>Speaker</span><span>Judge &amp; Advisor</span><span>Industry Partner</span><span>Founder</span></div>
+    <a class="btn primary magnetic" href="mailto:hello@horizon.community?subject=Join%20HORIZON">Become a Member <svg class="ic"><use href="#i-arrow"/></svg></a>
+    <p class="note" style="margin-top:20px">Registration link and official contact details can be added when ready.</p>
+  </div>
+</div></section>
+
+<!-- ============================ CONTACT ============================ -->
+<section class="section" id="contact"><div class="wrap">
+  <div class="contact-grid">
+    <div>
+      <div class="eyebrow reveal">06 / Start a conversation</div>
+      <h2 class="h2" data-split>Good things begin <span class="hl">with a connection.</span></h2>
+      <p class="lead reveal">Interested in joining, mentoring, speaking or partnering with HORIZON? We'd love to hear from you.</p>
+    </div>
+    <article class="glass contact-card tilt reveal">
+      <div class="eyebrow">Connect with HORIZON</div>
+      <h3>Let's build what comes next.</h3>
+      <p>Reach out to explore community opportunities and collaborations.</p>
+      <div class="links2">
+        <a href="mailto:hello@horizon.community"><svg class="ic"><use href="#i-mail"/></svg>Email</a>
+        <a href="#" data-placeholder="LinkedIn">LinkedIn <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="#" data-placeholder="Instagram">Instagram <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="#" data-placeholder="GitHub">GitHub <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="note">Social links and email shown here are placeholders until official accounts are confirmed.</p>
+    </article>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <a class="brand" href="#home" aria-label="HORIZON home">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="rgba(196,208,255,.5)"/><path d="M7 19a9 9 0 0 1 18 0" fill="none" stroke="#9b6bff" stroke-width="1.6" stroke-linecap="round"/><path d="M12 19a4 4 0 0 1 8 0Z" fill="#ffa23a"/><path d="M5 19h22" stroke="#ffd9a0" stroke-width="1.4" stroke-linecap="round"/></svg>HORIZON
+  </a>
+  <span>© <span id="year"></span> HORIZON. Beyond Boundaries. Towards Possibilities.</span>
+  <nav aria-label="Footer"><a href="#about">About</a><a href="#events">Events</a><a href="#join">Join</a></nav>
+</div></footer>
+
+<!-- three.js r128 (pinned). Self-host this file if you prefer no CDN. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+'use strict';
+const $  = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp  = (a, b, t) => a + (b - a) * t;
+const ease  = t => t * t * (3 - 2 * t);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* =====================================================================
+   1. DOM ENHANCEMENTS
+   ===================================================================== */
+$('#year').textContent = new Date().getFullYear();
+
+/* wrap words so headings can slide up word-by-word, manifesto can light up */
+function wrapWords(el, cls) {
+  let n = 0;
+  (function walk(node) {
+    [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span');
+          if (cls === 'w') {
+            w.className = 'w';
+            const i = document.createElement('span');
+            i.textContent = p; i.style.setProperty('--i', n++);
+            w.appendChild(i);
+          } else { w.className = cls; w.textContent = p; n++; }
+          frag.appendChild(w);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+    });
+  })(el);
+  return n;
+}
+$$('[data-split]').forEach(el => wrapWords(el, 'w'));
+wrapWords($('#manifesto'), 'lw');
+const lw = $$('.lw');
+
+/* stagger groups */
+$$('.stagger').forEach(g => $$(':scope > .reveal', g).forEach((el, i) => el.style.setProperty('--d', (i * .08) + 's')));
+
+/* marquee: duplicate for a seamless loop */
+const marq = $('#marq'); marq.innerHTML += marq.innerHTML;
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  setTimeout(() => e.target.classList.add('done'), 1500);
+  io.unobserve(e.target);
+}), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+$$('.reveal, [data-split]').forEach(el => io.observe(el));
+
+/* counters */
+$$('[data-count]').forEach(el => {
+  const to = +el.dataset.count;
+  const o = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    const t0 = performance.now();
+    (function f(n) {
+      const k = clamp((n - t0) / 1700, 0, 1);
+      el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))).padStart(2, '0');
+      if (k < 1) requestAnimationFrame(f);
+    })(t0);
+  }, { threshold: .6 });
+  o.observe(el);
+});
+
+/* spotlight + tilt on cards */
+$$('.glass').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    card.style.setProperty('--mx', x + 'px'); card.style.setProperty('--my', y + 'px');
+    if (card.classList.contains('tilt') && e.pointerType === 'mouse') {
+      card.style.setProperty('--ry', ((x / r.width - .5) * 7).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-(y / r.height - .5) * 7).toFixed(2) + 'deg');
+    }
+  });
+  card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+});
+
+/* magnetic buttons */
+if (finePointer) $$('.magnetic').forEach(b => {
+  b.addEventListener('pointermove', e => {
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--tx', ((e.clientX - r.left - r.width / 2) * .22).toFixed(1) + 'px');
+    b.style.setProperty('--ty', ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + 'px');
+  });
+  b.addEventListener('pointerleave', () => { b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); });
+});
+
+/* mobile menu */
+const menu = $('#menu'), links = $('#links'), menuPath = $('#menuPath');
+function setMenu(open) {
+  links.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+  menuPath.setAttribute('d', open ? 'M5 5l14 14M19 5 5 19' : 'M4 8h16M4 16h16');
+}
+menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+$$('a', links).forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+/* placeholder links */
+$$('[data-placeholder]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); alert('Add the official ' + a.dataset.placeholder + ' URL before publishing HORIZON.');
+}));
+
+/* =====================================================================
+   2. SCROLL STATE (shared by DOM + 3D)
+   ===================================================================== */
+const SECTION_IDS = ['home', 'about', 'what-we-do', 'community', 'events', 'values', 'join', 'contact'];
+const sections = SECTION_IDS.map(id => document.getElementById(id));
+const navLinks = $$('.links a:not(.nav-cta)'), dotLinks = $$('#dots a');
+let anchors = [], docH = 1, vh = innerHeight, vw = innerWidth;
+function measure() {
+  vh = innerHeight; vw = innerWidth;
+  const y = scrollY;
+  anchors = sections.map(s => s.getBoundingClientRect().top + y);
+  docH = document.documentElement.scrollHeight;
+}
+let activeIdx = -1;
+function setActive(i) {
+  if (i === activeIdx) return; activeIdx = i;
+  const id = SECTION_IDS[i];
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  dotLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+}
+
+/* =====================================================================
+   3. THE 3D SCENE — Earth sunrise (matches the brand image)
+   ===================================================================== */
+const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+let gl = null;
+
+function initGL() {
+  if (typeof THREE === 'undefined') return null;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: $('#bg'), antialias: true, powerPreference: 'high-performance' });
+  } catch (e) { return null; }
+  if (!renderer.getContext()) return null;
+
+  const R = 7.5;                                   // planet radius (world units)
+  const small = matchMedia('(max-width:700px)').matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75));
+  renderer.setClearColor(0x02030a, 1);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, .1, 600);
+
+  /* ---------- rig: everything attached to the planet ---------- */
+  const rig = new THREE.Group(); scene.add(rig);
+  const tilt = new THREE.Group(); tilt.rotation.set(.34, 0, .22); rig.add(tilt);
+
+  const uL = { value: new THREE.Vector3(0, .36, -1).normalize() };
+  const uTime = { value: 0 };
+  const uGlow = { value: 1 };
+
+  const noise = `
+    float hash(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+    float vn(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);
+      return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+                 mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
+    float fbm(vec3 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*vn(p); p=p*2.03+vec3(1.7,9.2,3.1); a*=.5; } return s; }
+    float fbm3(vec3 p){ float a=.5,s=0.; for(int i=0;i<3;i++){ s+=a*vn(p); p=p*2.03+vec3(1.7,9.2,3.1); a*=.5; } return s; }
+  `;
+
+  /* planet */
+  const earthMat = new THREE.ShaderMaterial({
+    uniforms: { uL, uTime, uGlow },
+    vertexShader: `
+      varying vec3 vN; varying vec3 vObj; varying vec3 vW;
+      void main(){ vObj=position; vN=normalize(mat3(modelMatrix)*normal);
+        vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `
+      precision highp float;
+      uniform vec3 uL; uniform float uTime; uniform float uGlow;
+      varying vec3 vN; varying vec3 vObj; varying vec3 vW;
+      ${noise}
+      void main(){
+        vec3 N=normalize(vN), V=normalize(cameraPosition-vW), L=normalize(uL), o=normalize(vObj);
+        float h=fbm(o*2.4+3.1);
+        float land=smoothstep(.50,.535,h);
+        float mount=fbm3(o*9.+7.);
+        vec3 ocean=mix(vec3(.004,.016,.05),vec3(.012,.055,.15),fbm3(o*5.));
+        vec3 ground=mix(vec3(.11,.08,.065),vec3(.32,.23,.17),mount);
+        ground=mix(ground,vec3(.55,.57,.64),smoothstep(.8,.95,abs(o.y)));
+        vec3 base=mix(ocean,ground,land);
+        float nd=dot(N,L);
+        float lit=smoothstep(-.03,.5,nd);
+        float cloud=0.;
+        if(lit>.01 || nd>-.3){
+          float c=fbm(o*3.6+vec3(uTime*.012,0.,uTime*.006));
+          cloud=smoothstep(.52,.8,c);
+          base=mix(base,vec3(.86,.88,.96),cloud*.7);
+        }
+        vec3 sunCol=vec3(.92,.64,.42);
+        vec3 col=base*(lit*sunCol*1.5+vec3(.008,.013,.035));
+        vec3 H=normalize(L+V);
+        col+=sunCol*pow(max(dot(N,H),0.),90.)*(1.-land)*(1.-cloud*.8)*lit*1.2;
+        float q=(nd-.06)/.14;
+        col+=vec3(1.,.42,.12)*exp(-q*q)*(.12+.32*land+.2*cloud);
+        float night=1.-smoothstep(-.08,.22,nd);
+        float cityMask=land*smoothstep(.45,.66,fbm3(o*7.+2.));
+        vec3 cg=o*230.; vec3 cid=floor(cg);
+        float dots=step(.9,hash(cid))*smoothstep(.55,.1,length(fract(cg)-.5))*smoothstep(.5,.7,vn(o*30.+5.));
+        col+=vec3(1.,.62,.22)*cityMask*dots*night*(1.-cloud*.7)*2.2+vec3(1.,.5,.2)*cityMask*night*.03;
+        float fr=pow(1.-clamp(dot(N,V),0.,1.),4.5);
+        vec3 rim=mix(vec3(.2,.42,1.),vec3(1.,.66,.3),smoothstep(.1,.8,nd));
+        col+=rim*fr*(.2+1.5*lit)*uGlow;
+        col=col/(1.+col*.3);
+        gl_FragColor=vec4(col,1.);
+      }`
+  });
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(R, small ? 96 : 160, small ? 64 : 110), earthMat);
+  tilt.add(earth);
+
+  /* atmosphere shell */
+  const shellScale = 1.028;
+  const atmo = new THREE.Mesh(new THREE.SphereGeometry(R * shellScale, 96, 64), new THREE.ShaderMaterial({
+    uniforms: { uL, uGlow, uK: { value: 1 / shellScale } },
+    vertexShader: `varying vec3 vWN; varying vec3 vW;
+      void main(){ vWN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `precision highp float;
+      uniform vec3 uL; uniform float uGlow; uniform float uK; varying vec3 vWN; varying vec3 vW;
+      void main(){
+        vec3 N=normalize(vWN), V=normalize(cameraPosition-vW);
+        float d0=sqrt(1.-uK*uK);
+        float I=pow(clamp(-dot(N,V)/d0,0.,1.),2.4);
+        float s=dot(N,normalize(uL));
+        float side=smoothstep(-.5,.8,s);
+        vec3 c=mix(vec3(.16,.34,1.),vec3(1.,.58,.22),smoothstep(.25,.95,s));
+        gl_FragColor=vec4(c*I*(.25+1.1*side)*uGlow,1.);
+      }`,
+    side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+  }));
+  rig.add(atmo);
+
+  /* ---------- sun flare (canvas-drawn sprites) ---------- */
+  function tex(w, h, draw) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; return t;
+  }
+  const glowTex = tex(256, 256, (g, w, h) => {
+    const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    r.addColorStop(0, 'rgba(255,248,230,1)'); r.addColorStop(.06, 'rgba(255,214,150,.95)');
+    r.addColorStop(.18, 'rgba(255,150,60,.5)'); r.addColorStop(.42, 'rgba(255,100,40,.14)');
+    r.addColorStop(.7, 'rgba(150,90,255,.04)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = r; g.fillRect(0, 0, w, h);
+  });
+  const spikeTex = tex(512, 512, (g, w, h) => {
+    g.translate(w / 2, h / 2);
+    const beam = (len, th, a) => {
+      const lg = g.createLinearGradient(-len, 0, len, 0);
+      lg.addColorStop(0, 'rgba(255,190,110,0)'); lg.addColorStop(.5, `rgba(255,236,205,${a})`); lg.addColorStop(1, 'rgba(255,190,110,0)');
+      g.fillStyle = lg; g.beginPath(); g.ellipse(0, 0, len, th, 0, 0, Math.PI * 2); g.fill();
+    };
+    beam(250, 3.2, .95); g.rotate(Math.PI / 2); beam(250, 3.2, .95);
+    g.rotate(Math.PI / 4); beam(170, 2, .5); g.rotate(Math.PI / 2); beam(170, 2, .5);
+  });
+  const streakTex = tex(512, 64, (g, w, h) => {
+    g.translate(w / 2, h / 2); g.scale(1, h / w);
+    const r = g.createRadialGradient(0, 0, 0, 0, 0, w / 2);
+    r.addColorStop(0, 'rgba(255,225,170,.95)'); r.addColorStop(.25, 'rgba(255,160,70,.4)'); r.addColorStop(1, 'rgba(255,120,40,0)');
+    g.fillStyle = r; g.beginPath(); g.arc(0, 0, w / 2, 0, Math.PI * 2); g.fill();
+  });
+  const spriteMat = (map, o) => new THREE.SpriteMaterial({ map, transparent: true, opacity: o, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
+  const sun = new THREE.Group(); rig.add(sun);
+  const ambient = new THREE.Sprite(spriteMat(glowTex, .3)); ambient.scale.set(10, 6, 1);  ambient.renderOrder = 9;
+  const halo    = new THREE.Sprite(spriteMat(glowTex, .8)); halo.scale.set(3.4, 3.4, 1);  halo.renderOrder = 10;
+  const streak  = new THREE.Sprite(spriteMat(streakTex, .8)); streak.scale.set(15, .7, 1); streak.renderOrder = 11;
+  const spikes  = new THREE.Sprite(spriteMat(spikeTex, .9)); spikes.scale.set(3.2, 3.2, 1); spikes.renderOrder = 12;
+  const core    = new THREE.Sprite(spriteMat(glowTex, 1));   core.scale.set(.5, .5, 1);     core.renderOrder = 13;
+  sun.add(ambient, halo, streak, spikes, core);
+
+  /* ---------- stars ---------- */
+  const starN = small ? 1400 : 2600;
+  const sp = new Float32Array(starN * 3), ss = new Float32Array(starN), sph = new Float32Array(starN), sc = new Float32Array(starN * 3);
+  const palette = [[1, 1, 1], [.75, .85, 1], [.82, .72, 1], [1, .86, .7]];
+  for (let i = 0; i < starN; i++) {
+    const r = 60 + Math.random() * 140, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    sp[i * 3] = r * Math.sin(ph) * Math.cos(th); sp[i * 3 + 1] = r * Math.cos(ph); sp[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+    ss[i] = Math.pow(Math.random(), 3.2) * 2.6 + .5; sph[i] = Math.random() * 6.28;
+    const c = palette[(Math.random() * palette.length) | 0]; sc.set(c, i * 3);
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+  starGeo.setAttribute('aSize', new THREE.BufferAttribute(ss, 1));
+  starGeo.setAttribute('aPh', new THREE.BufferAttribute(sph, 1));
+  starGeo.setAttribute('aCol', new THREE.BufferAttribute(sc, 3));
+  const uPR = { value: renderer.getPixelRatio() };
+  const stars = new THREE.Points(starGeo, new THREE.ShaderMaterial({
+    uniforms: { uTime, uPR },
+    vertexShader: `attribute float aSize; attribute float aPh; attribute vec3 aCol; uniform float uTime; uniform float uPR; varying vec3 vC; varying float vA;
+      void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv;
+        gl_PointSize=aSize*uPR*1.7; vC=aCol; vA=.55+.45*sin(uTime*(.6+aSize*.4)+aPh); }`,
+    fragmentShader: `precision highp float; varying vec3 vC; varying float vA;
+      void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,.0,d); gl_FragColor=vec4(vC,a*a*vA); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+  }));
+  const starRig = new THREE.Group(); starRig.add(stars); scene.add(starRig);
+
+  /* ---------- floating embers (depth + parallax) ---------- */
+  const emN = small ? 70 : 150;
+  const ep = new Float32Array(emN * 3), es = new Float32Array(emN), ec = new Float32Array(emN * 3);
+  for (let i = 0; i < emN; i++) {
+    ep[i * 3] = (Math.random() - .5) * 20; ep[i * 3 + 1] = (Math.random() - .5) * 14; ep[i * 3 + 2] = -5 + Math.random() * 9;
+    es[i] = Math.random();
+    const v = Math.random() < .55; ec.set(v ? [.66, .45, 1] : [1, .7, .32], i * 3);
+  }
+  const emGeo = new THREE.BufferGeometry();
+  emGeo.setAttribute('position', new THREE.BufferAttribute(ep, 3));
+  emGeo.setAttribute('aSeed', new THREE.BufferAttribute(es, 1));
+  emGeo.setAttribute('aCol', new THREE.BufferAttribute(ec, 3));
+  const uScroll = { value: 0 };
+  const embers = new THREE.Points(emGeo, new THREE.ShaderMaterial({
+    uniforms: { uTime, uPR, uScroll },
+    vertexShader: `attribute float aSeed; attribute vec3 aCol; uniform float uTime; uniform float uPR; uniform float uScroll; varying vec3 vC; varying float vA;
+      void main(){ vec3 p=position; float sp=.1+.22*fract(aSeed*7.13);
+        p.y=mod(p.y+uTime*sp+uScroll*(.4+aSeed)+7.,14.)-7.; p.x+=sin(uTime*.3+aSeed*20.)*.35;
+        vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
+        gl_PointSize=(1.5+2.5*fract(aSeed*3.7))*uPR*(8./max(-mv.z,1.)); vC=aCol;
+        vA=(.25+.55*fract(aSeed*5.3))*smoothstep(0.,1.,1.-abs(p.y)/7.); }`,
+    fragmentShader: `precision highp float; varying vec3 vC; varying float vA;
+      void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,.0,d); gl_FragColor=vec4(vC,a*a*vA); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+  }));
+  scene.add(embers);
+
+  /* ---------- scroll keyframes, one per section ----------
+     ex: planet x · ly: height of the horizon line · rot: planet spin
+     sx: where the sun sits along the limb · gl: sun strength · tn: purple tint   */
+  const KF = [
+    { ex:  0.0, ly: 1.75, rot: .15, sx:  0.0, gl: 1.00, tn: 0.00 }, // home
+    { ex: -1.2, ly: -.55, rot: .75, sx:  3.4, gl:  .55, tn: .15 },  // about
+    { ex:  1.4, ly: -.95, rot: 1.35, sx: -3.6, gl:  .50, tn: .25 }, // what we do
+    { ex: -1.0, ly: -.70, rot: 2.00, sx:  3.8, gl:  .55, tn: .35 }, // community
+    { ex:  0.9, ly: -1.05, rot: 2.65, sx: -3.8, gl:  .45, tn: .20 },// events
+    { ex: -0.5, ly: -.80, rot: 3.30, sx:  3.0, gl:  .50, tn: .40 }, // values
+    { ex:  0.0, ly:  .30, rot: 4.00, sx:  0.0, gl: 1.30, tn: .60 }, // join  (finale sunrise)
+    { ex:  0.0, ly: -.15, rot: 4.50, sx:  2.8, gl:  .70, tn: .30 }  // contact
+  ];
+  const keys = ['ex', 'ly', 'rot', 'sx', 'gl', 'tn'];
+  const cur = { ...KF[0] };
+
+  function sample(y) {
+    let i = 0;
+    for (let k = 0; k < anchors.length; k++) if (y >= anchors[k]) i = k;
+    const a0 = anchors[i], a1 = i + 1 < anchors.length ? anchors[i + 1] : docH;
+    const t = ease(clamp((y - a0) / Math.max(1, a1 - a0), 0, 1));
+    const A = KF[i], B = KF[Math.min(i + 1, KF.length - 1)], out = {};
+    keys.forEach(k => out[k] = lerp(A[k], B[k], t));
+    return out;
+  }
+
+  let s = 1, introStart = 0;
+  function resize() {
+    const w = innerWidth, h = innerHeight, a = w / h;
+    renderer.setSize(w, h, false);
+    camera.aspect = a;
+    if (a < 1) { camera.fov = 58; s = .66; } else { camera.fov = 45; s = 1; }
+    camera.updateProjectionMatrix();
+    uPR.value = renderer.getPixelRatio();
+  }
+  resize();
+
+  const bgA = new THREE.Color(0x02030a), bgB = new THREE.Color(0x0a0420), bgC = new THREE.Color();
+  const tmpL = new THREE.Vector3();
+
+  function frame(dt, time, y, intro) {
+    uTime.value = time;
+    uScroll.value = y * .0022;
+
+    const target = sample(y);
+    const k = reduce ? 1 : 1 - Math.exp(-dt * 3.4);
+    keys.forEach(key => cur[key] = lerp(cur[key], target[key], k));
+
+    const ly = cur.ly - (1 - intro) * 1.9;
+    const glow = cur.gl * intro;
+    rig.scale.setScalar(s);
+    rig.position.set(cur.ex * s, (ly - R) * s, 0);
+    earth.rotation.y = cur.rot + time * .01;
+    uGlow.value = .55 + glow * .6;
+
+    /* sun on the limb, slightly behind the horizon */
+    const sx = clamp(cur.sx, -R * .9, R * .9);
+    sun.position.set(sx, Math.sqrt(R * R - sx * sx) * .985, -.35);
+    tmpL.set(sx * .14, .36, -1).normalize(); uL.value.copy(tmpL);
+
+    const pulse = 1 + Math.sin(time * 1.7) * .03;
+    ambient.scale.set(10 * pulse, 6 * pulse, 1); ambient.material.opacity = .3 * glow;
+    halo.scale.set(3.4 * pulse, 3.4 * pulse, 1); halo.material.opacity = .8 * glow;
+    streak.scale.set(15 * pulse, .7, 1);         streak.material.opacity = .8 * glow;
+    spikes.scale.set(3.3 * pulse, 3.3 * pulse, 1); spikes.material.opacity = .95 * glow; spikes.material.rotation = Math.sin(time * .25) * .06;
+    core.scale.set(.5 * pulse, .5 * pulse, 1);   core.material.opacity = Math.min(1, glow);
+
+    /* camera: mouse parallax + intro dolly */
+    mouse.x = lerp(mouse.x, mouse.tx, 1 - Math.exp(-dt * 3));
+    mouse.y = lerp(mouse.y, mouse.ty, 1 - Math.exp(-dt * 3));
+    camera.position.set(mouse.x * .45, mouse.y * .25, 6 + (1 - intro) * 1.2);
+    camera.lookAt(0, 0, 0);
+
+    starRig.rotation.y = time * .004 + y * .00018 + mouse.x * .02;
+    starRig.rotation.x = y * .00006 + mouse.y * .015;
+
+    bgC.copy(bgA).lerp(bgB, cur.tn * .6); renderer.setClearColor(bgC, 1);
+    renderer.render(scene, camera);
+  }
+  return { frame, resize, startIntro(t) { introStart = t; } };
+}
+
+try { gl = initGL(); } catch (err) { console.warn('HORIZON: WebGL unavailable, using CSS fallback.', err); gl = null; }
+if (!gl) document.body.classList.add('no-webgl');
+
+/* =====================================================================
+   4. MAIN LOOP — one rAF drives scroll effects and the 3D scene
+   ===================================================================== */
+const header = $('#header'), progress = $('#progress'), heroContent = $('#heroContent'), glowEl = $('#glow');
+let lastY = 0, last = performance.now(), time = 0, litCount = -1, ready = false, introT0 = 0;
+
+function tick(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; time += reduce ? 0 : dt;
+  const y = scrollY;
+
+  progress.style.transform = 'scaleX(' + clamp(y / Math.max(1, docH - vh), 0, 1).toFixed(4) + ')';
+  header.classList.toggle('scrolled', y > 24);
+  header.classList.toggle('hide', y > lastY + 4 && y > 240 && !links.classList.contains('open'));
+  if (y < lastY - 4 || y < 240) header.classList.remove('hide');
+  lastY = y;
+
+  heroContent.style.setProperty('--hp', clamp(y / (vh * .75), 0, 1).toFixed(3));
+
+  const probe = y + vh * .45; let idx = 0;
+  for (let i = 0; i < anchors.length; i++) if (probe >= anchors[i]) idx = i;
+  setActive(idx);
+
+  /* manifesto words light up as it scrolls through */
+  const mr = $('#manifesto').getBoundingClientRect();
+  const pr = clamp((vh * .85 - mr.top) / (vh * .35 + mr.height), 0, 1);
+  const n = Math.round(pr * lw.length);
+  if (n !== litCount) { lw.forEach((w, i) => w.classList.toggle('lit', i < n)); litCount = n; }
+
+  if (gl) {
+    const intro = reduce ? 1 : (ready ? ease(clamp((now - introT0) / 3400, 0, 1)) : 0);
+    gl.frame(dt, time, y, intro);
+  }
+  requestAnimationFrame(tick);
+}
+
+addEventListener('pointermove', e => {
+  mouse.tx = (e.clientX / innerWidth - .5) * 2;
+  mouse.ty = -(e.clientY / innerHeight - .5) * 2;
+  glowEl.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
+}, { passive: true });
+addEventListener('resize', () => { measure(); if (gl) gl.resize(); });
+addEventListener('load', measure);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+measure();
+requestAnimationFrame(tick);
+
+/* =====================================================================
+   5. PRELOADER → intro
+   ===================================================================== */
+const preBar = $('#preBar'), t0 = performance.now(), PRE = reduce ? 200 : 1500;
+(function load(now) {
+  const p = clamp((performance.now() - t0) / PRE, 0, 1);
+  preBar.style.transform = 'scaleX(' + p + ')';
+  if (p < 1) return requestAnimationFrame(load);
+  Promise.race([
+    document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
+    new Promise(r => setTimeout(r, 1500))
+  ]).then(() => {
+    measure();
+    document.body.classList.remove('loading');
+    document.body.classList.add('ready');
+    ready = true; introT0 = performance.now();
+  });
+})();
+})();
+</script>
+</body>
+</html>
