@@ -16,6 +16,7 @@
 [data-split] .w>span{transform:none!important}
 .rise,.wordmark span{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
 .preloader{display:none!important}body.loading{overflow:auto}
+.stage{display:block}.scene-why{opacity:1;visibility:visible;transform:none;margin-top:48px}
 </style></noscript>
 <style>
 /* =====================================================================
@@ -147,18 +148,34 @@ header.hide{transform:translateY(-100%)}
 .tagline i{flex:0 1 200px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8))}
 .tagline i:last-child{transform:scaleX(-1)}
 .tagline b{font-weight:400;color:var(--violet);text-shadow:0 0 26px rgba(155,107,255,.6)}
-.hero-copy{max-width:600px;margin:26px auto 0;color:#aeb8d0;font-size:1.02rem}
 .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.rise{animation:rise 1.2s var(--ease) both;animation-delay:calc(var(--r,0)*.15s + 1.05s);animation-play-state:paused}
+.rise{animation:rise 1.2s var(--ease) both;animation-delay: calc(var(--r,0)*.05s);animation-play-state:paused}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 body.ready .wordmark span,body.ready .rise{animation-play-state:running}
 .scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;
   font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);opacity:calc(1 - var(--hp,0)*4)}
 .scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--violet-l),transparent);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-@media (max-height:830px){.hero-copy{display:none}}
 @media (max-height:860px){.scroll-cue{display:none}}
 @media (max-width:640px){.tagline i{display:none}.wordmark{letter-spacing:.2em;padding-left:.2em}.hero{padding-bottom:15vh}}
+
+/* ---------- hero: welcome -> why HORIZON ---------- */
+.stage{display:grid}
+.scene{grid-area:1/1;align-self:end;min-width:0;transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s linear .3s}
+.scene-welcome .rise{animation-delay:calc(var(--r)*.12s + .2s)}
+.scene-why{position:relative;isolation:solate}
+.scene-why::before{content:"";position:absolute;inset:-30px -24px;z-index:-1;background:radial-gradient(closest-side,rgba(2,3,10,.82) 55%,transparent)}
+.scene-why{opacity:0;visibility:hidden;transform:translateY(30px)}
+.stage.story .scene-welcome{opacity:0;visibility:hidden;transform:translateY(-30px)}
+.stage.story .scene-why{opacity:1;visibility:visible;transform:none;transition:opacity .9s var(--ease) .45s,transform .9s var(--ease) .45s,visibility 0s}
+.welcome,.community{font:300 clamp(.95rem,2.2vw,1.5rem) var(--display);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#d6dcf0}
+.welcome{margin-bottom:14px}
+.community{margin-top:14px}
+.why-title{font:300 clamp(1.9rem,4.4vw,3.2rem)/1.1 var(--display);margin-bottom:14px}
+.why-text{max-width:720px;margin:0 auto 12px;color:#c3cbe0;font-size:clamp(.9rem,1.5vw,1.02rem);text-shadow:0 1px 12px #02030a}
+.why-motto{font:400 clamp(1rem,1.8vw,1.3rem) var(--display);margin-top:16px}
+.why-motto b{font-weight:500;color:var(--violet-l)}
+.scene-why .actions{margin-top:24px}
 
 /* ---------- marquee ---------- */
 .marquee{position:relative;z-index:2;border-block:1px solid var(--line);background:rgba(2,3,10,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden;
@@ -378,14 +395,27 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:#7f8da8;font-size:.
 <!-- ============================ HERO ============================ -->
 <section class="hero" id="home">
   <div class="hero-content" id="heroContent">
+    <div class="stage" id="stage">
+      <!-- 1: shown as soon as the site opens -->
+      <div class="scene scene-welcome">
+        <p class="welcome rise" style="--r:1">Welcome to our</p>
     <h1 class="wordmark" aria-label="HORIZON">
       <span style="--i:0" aria-hidden="true">H</span><span style="--i:1" aria-hidden="true">O</span><span style="--i:2" aria-hidden="true">R</span><span style="--i:3" aria-hidden="true">I</span><span style="--i:4" aria-hidden="true">Z</span><span style="--i:5" aria-hidden="true">O</span><span style="--i:6" aria-hidden="true">N</span>
     </h1>
-    <p class="tagline rise" style="--r:5"><i></i><span>Beyond <b>Boundaries</b>. Towards <b>Possibilities</b>.</span><i></i></p>
-    <p class="hero-copy rise" style="--r:6">A technology community bringing curious minds, ambitious builders and experienced guides together to learn, create and move ideas forward.</p>
-    <div class="actions rise" style="--r:7">
-      <a class="btn primary magnetic" href="#join">Join the Community <svg class="ic"><use href="#i-arrow"/></svg></a>
-      <a class="btn ghost magnetic" href="#events">Explore Events</a>
+        <p class="community rise" style="--r:3">Community</p>
+        <p class="tagline rise" style="--r:5"><i></i><span>Beyond <b>Boundaries</b>. Towards <b>Possibilities</b>.</span><i></i></p>
+      </div>
+
+      <!-- 2: replaces the welcome after a few seconds -->
+      <div class="scene scene-why">
+        <h2 class="why-title">Why <span class="hl">HORIZON?</span></h2>
+        <p class="why-text">A horizon is where the sky meets the land — two different worlds coming together as one. Similarly, HORIZON is a place where different people, perspectives, talents  connect. We believe everyone has something unique to bring, and when different minds come together, extraordinary things happen.</p>
+        <p class="why-motto">Different People. Different Perspectives. <b>One Horizon.</b></p>
+        <div class="actions">
+          <a class="btn primary magnetic" href="#join">Join the Community <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn ghost magnetic" href="#events">Explore Events</a>
+        </div>
+      </div>
     </div>
   </div>
   <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span>Scroll</span><i></i></a>
@@ -525,9 +555,9 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:#7f8da8;font-size:.
       <p>Reach out to explore community opportunities and collaborations.</p>
       <div class="links2">
         <a href="mailto:hello@horizon.community"><svg class="ic"><use href="#i-mail"/></svg>Email</a>
-        <a href="#" data-placeholder="LinkedIn">LinkedIn <svg class="ic"><use href="#i-arrow"/></svg></a>
-        <a href="#" data-placeholder="Instagram">Instagram <svg class="ic"><use href="#i-arrow"/></svg></a>
-        <a href="#" data-placeholder="GitHub">GitHub <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a href="https://www.linkedin.com/company/horizontechcommunity/posts/" target="_blank" rel="noopener">LinkedIn <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="https://www.instagram.com/horizon_community13/" target="_blank" rel="noopener">Instagram <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="https://github.com/horizoncommunity29-png" target="_blank" rel="noopener">GitHub <svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
       <p class="note">Social links and email shown here are placeholders until official accounts are confirmed.</p>
     </article>
@@ -1016,7 +1046,8 @@ requestAnimationFrame(tick);
 /* =====================================================================
    5. PRELOADER → intro
    ===================================================================== */
-const preBar = $('#preBar'), t0 = performance.now(), PRE = reduce ? 200 : 1500;
+const WELCOME_MS = 4500; // welcome stays this long (includes the fade-in)
+const preBar = $('#preBar'), t0 = performance.now(), PRE = reduce ? 200 : 600;
 (function load(now) {
   const p = clamp((performance.now() - t0) / PRE, 0, 1);
   preBar.style.transform = 'scaleX(' + p + ')';
@@ -1029,6 +1060,7 @@ const preBar = $('#preBar'), t0 = performance.now(), PRE = reduce ? 200 : 1500;
     document.body.classList.remove('loading');
     document.body.classList.add('ready');
     ready = true; introT0 = performance.now();
+    setTimeout(() => $('#stage').classList.add('story'), WELCOME_MS);
   });
 })();
 })();
