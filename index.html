@@ -142,14 +142,14 @@ header.hide{transform:translateY(-100%)}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,162,58,0)}100%{box-shadow:0 0 0 0 rgba(255,162,58,0)}}
 .wordmark{display:flex;justify-content:center;margin:0;font:300 clamp(2.5rem,10.6vw,9.6rem)/1 var(--display);letter-spacing:.32em;padding-left:.32em;color:#fff;
   text-shadow:0 0 60px rgba(155,107,255,.28)}
-.wordmark span{display:inline-block;animation:letterIn 1.5s var(--ease) both;animation-delay:calc(var(--i)*.1s + .2s);animation-play-state:paused}
+.wordmark span{display:inline-block;animation:letterIn .8s var(--ease) both;animation-delay:calc(var(--i)*.05s + .1s);animation-play-state:paused}
 @keyframes letterIn{from{opacity:0;transform:translateY(54px) scale(.9);filter:blur(18px)}to{opacity:1;transform:none;filter:blur(0)}}
 .tagline{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:30px;font:400 clamp(.98rem,1.9vw,1.55rem) var(--display);letter-spacing:.05em;color:#e8ecf9}
 .tagline i{flex:0 1 200px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8))}
 .tagline i:last-child{transform:scaleX(-1)}
 .tagline b{font-weight:400;color:var(--violet);text-shadow:0 0 26px rgba(155,107,255,.6)}
 .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.rise{animation:rise 1.2s var(--ease) both;animation-delay: calc(var(--r,0)*.05s);animation-play-state:paused}
+.rise{animation:rise .7s var(--ease) both;animation-delay: calc(var(--r,0)*.05s);animation-play-state:paused}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 body.ready .wordmark span,body.ready .rise{animation-play-state:running}
 .scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;
@@ -162,12 +162,12 @@ body.ready .wordmark span,body.ready .rise{animation-play-state:running}
 /* ---------- hero: welcome -> why HORIZON ---------- */
 .stage{display:grid}
 .scene{grid-area:1/1;align-self:end;min-width:0;transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s linear .3s}
-.scene-welcome .rise{animation-delay:calc(var(--r)*.12s + .2s)}
-.scene-why{position:relative;isolation:solate}
+.scene-welcome .rise{animation-delay:calc(var(--r)*.06s + .1s)}
+.scene-why{position:relative;isolation:isolate}
 .scene-why::before{content:"";position:absolute;inset:-30px -24px;z-index:-1;background:radial-gradient(closest-side,rgba(2,3,10,.82) 55%,transparent)}
 .scene-why{opacity:0;visibility:hidden;transform:translateY(30px)}
 .stage.story .scene-welcome{opacity:0;visibility:hidden;transform:translateY(-30px)}
-.stage.story .scene-why{opacity:1;visibility:visible;transform:none;transition:opacity .9s var(--ease) .45s,transform .9s var(--ease) .45s,visibility 0s}
+.stage.story .scene-why{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease) .1s,transform .6s var(--ease) .1s,visibility 0s}
 .welcome,.community{font:300 clamp(.95rem,2.2vw,1.5rem) var(--display);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#d6dcf0}
 .welcome{margin-bottom:14px}
 .community{margin-top:14px}
@@ -176,7 +176,16 @@ body.ready .wordmark span,body.ready .rise{animation-play-state:running}
 .why-motto{font:400 clamp(1rem,1.8vw,1.3rem) var(--display);margin-top:16px}
 .why-motto b{font-weight:500;color:var(--violet-l)}
 .scene-why .actions{margin-top:24px}
-
+/* ---------- typing effect for the Why HORIZON paragraph ---------- */
+.why-text .c{opacity:0}
+.why-text .c.on{opacity:1}
+.why-text .c.cur{position:relative}
+.why-text .c.cur::after{content:"";position:absolute;left:100%;top:.12em;bottom:.12em;width:2px;margin-left:2px;background:var(--violet-l);box-shadow:0 0 10px var(--violet);animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* motto + buttons fade in after the typing finishes */
+.why-motto,.scene-why .actions{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.scene-why.typing .why-motto,.scene-why.typing .actions{opacity:0;transform:translateY(14px);pointer-events:none}
 /* ---------- marquee ---------- */
 .marquee{position:relative;z-index:2;border-block:1px solid var(--line);background:rgba(2,3,10,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -967,8 +976,10 @@ function initGL() {
     earth.rotation.y = cur.rot + time * .01;
     uGlow.value = .55 + glow * .6;
 
-    /* sun on the limb, slightly behind the horizon */
-    const sx = clamp(cur.sx, -R * .9, R * .9);
+    /* sun on the limb, slightly behind the horizon.
+       During the intro it sweeps in from the left to its normal position. */
+    const sweep = ease(clamp(intro * 1.25, 0, 1));
+    const sx = clamp(lerp(-R * .85, cur.sx, sweep), -R * .9, R * .9);
     sun.position.set(sx, Math.sqrt(R * R - sx * sx) * .985, -.35);
     tmpL.set(sx * .14, .36, -1).normalize(); uL.value.copy(tmpL);
 
@@ -1026,7 +1037,7 @@ function tick(now) {
   if (n !== litCount) { lw.forEach((w, i) => w.classList.toggle('lit', i < n)); litCount = n; }
 
   if (gl) {
-    const intro = reduce ? 1 : (ready ? ease(clamp((now - introT0) / 3400, 0, 1)) : 0);
+    const intro = reduce ? 1 : (ready ? ease(clamp((now - introT0) / 2200, 0, 1)) : 0);
     gl.frame(dt, time, y, intro);
   }
   requestAnimationFrame(tick);
@@ -1042,11 +1053,51 @@ addEventListener('load', measure);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 measure();
 requestAnimationFrame(tick);
+/* ---------- typing animation for the "Why HORIZON?" paragraph ---------- */
+const TYPE_MS = 12;                         // typing speed: smaller = faster
+const whyScene = $('.scene-why'), whyText = $('.why-text');
+const whyFull  = whyText.textContent.replace(/\s+/g, ' ').trim();
+const whyChars = [];                        // every letter, in order
 
+if (!reduce) {                              // people who disable motion just see normal text
+  whyText.textContent = '';
+  const sr = document.createElement('span'); // hidden copy for screen readers
+  sr.className = 'sr-only'; sr.textContent = whyFull; whyText.appendChild(sr);
+  whyFull.split(' ').forEach((word, wi, words) => {
+    const w = document.createElement('span');
+    w.setAttribute('aria-hidden', 'true');
+    [...word].forEach((ch, ci) => {
+      const c = document.createElement('span');
+      c.className = 'c'; c.textContent = ch;
+      if (ci === word.length - 1) c.dataset.end = '1';
+      w.appendChild(c); whyChars.push(c);
+    });
+    whyText.appendChild(w);
+    if (wi < words.length - 1) whyText.appendChild(document.createTextNode(' '));
+  });
+}
+
+function typeWhy() {
+  if (reduce) return;
+  whyScene.classList.add('typing');         // hides motto + buttons until done
+  let i = 0, prev = null;
+  (function step() {
+    if (i >= whyChars.length) {
+      whyScene.classList.remove('typing');  // reveal motto + buttons
+      setTimeout(() => prev && prev.classList.remove('cur'), 1800); // caret disappears
+      return;
+    }
+    const c = whyChars[i++];
+    if (prev) prev.classList.remove('cur');
+    c.classList.add('on', 'cur'); prev = c;
+    const t = c.textContent;
+    setTimeout(step, /[.!?—]/.test(t) ? 300 : t === ',' ? 160 : c.dataset.end ? TYPE_MS * 2 : TYPE_MS);
+  })();
+}
 /* =====================================================================
    5. PRELOADER → intro
    ===================================================================== */
-const WELCOME_MS = 4500; // welcome stays this long (includes the fade-in)
+const WELCOME_MS = 2200; // welcome stays this long (includes the fade-in)
 const preBar = $('#preBar'), t0 = performance.now(), PRE = reduce ? 200 : 600;
 (function load(now) {
   const p = clamp((performance.now() - t0) / PRE, 0, 1);
@@ -1059,8 +1110,11 @@ const preBar = $('#preBar'), t0 = performance.now(), PRE = reduce ? 200 : 600;
     measure();
     document.body.classList.remove('loading');
     document.body.classList.add('ready');
-    ready = true; introT0 = performance.now();
-    setTimeout(() => $('#stage').classList.add('story'), WELCOME_MS);
+    ready = true; introT0 = performance.now();   // starts the 3D intro: sun sweep + glow
+    setTimeout(() => {
+      $('#stage').classList.add('story');
+      setTimeout(typeWhy, 250);             // wait for the fade-in, then start typing
+    }, WELCOME_MS);
   });
 })();
 })();
